@@ -3,11 +3,6 @@
 </p>
 
 <p align="center">
-  <strong>Check your Windows PC from Telegram.</strong><br>
-  View CPU load, memory usage and NVIDIA GPU temperature from your phone.
-</p>
-
-<p align="center">
   <a href="../../releases/latest/download/RemoteTgBot-Windows-x64.zip"><img src="https://img.shields.io/badge/↓%20Download%20for%20Windows-ZIP-12395a?style=for-the-badge&amp;labelColor=1876ac" alt="Download for Windows x64 — ZIP"></a>
 </p>
 
@@ -18,9 +13,7 @@
   <a href="README.md">Русский</a>
 </p>
 
-**RemoteTgBot** runs in the Windows 10/11 x64 system tray. It polls the Telegram Bot API, so you can use it without hosting a server or opening inbound ports. The interface is in Russian.
-
-> Your PC must be awake, online and signed in. An old status message shows when the PC last replied. Send `/status` for a fresh reading.
+RemoteTgBot runs in the Windows 10/11 x64 system tray and accepts commands from a private Telegram chat. It requires no inbound ports. The interface is in Russian.
 
 ## Quick start
 
@@ -40,6 +33,8 @@
 | Desktop | Opens [Chrome Remote Desktop](https://remotedesktop.google.com/access/), which requires separate setup. |
 | Settings | Show or hide optional integrations. |
 | Shutdown | Requires a second tap in Telegram within 30 seconds. Save your work first. |
+
+The status timestamp shows when the PC last replied. Send `/status` to refresh it. The PC must be awake, online and signed in.
 
 <details>
 <summary><strong>Optional integrations</strong></summary>
