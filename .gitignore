@@ -1,0 +1,16 @@
+*.exe
+*.obj
+*.pdb
+*.ilk
+*.zip
+*.log
+*.key
+*.pem
+*.user
+.env*
+.vs/
+.vscode/
+build/
+dist/
+credentials*
+secrets*

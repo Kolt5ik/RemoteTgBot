@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="340" viewBox="0 0 1120 340" role="img" aria-labelledby="title desc">
+  <title id="title">RemoteTgBot</title>
+  <desc id="desc">Windows and Telegram. Example status: CPU 18%, RAM 6 GB, GPU 47°C.</desc>
+  <defs>
+    <linearGradient id="sky" x2="1" y2=".45">
+      <stop stop-color="#0c1625"/><stop offset="1" stop-color="#12395a"/>
+    </linearGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#9ad9ff" opacity=".18"/>
+    </pattern>
+  </defs>
+  <rect width="1120" height="340" rx="24" fill="url(#sky)"/>
+  <rect width="1120" height="340" rx="24" fill="url(#dots)"/>
+  <g fill="none" stroke="#4ac0ff" opacity=".22">
+    <circle cx="869" cy="170" r="229"/><circle cx="869" cy="170" r="268"/><circle cx="869" cy="170" r="307"/>
+  </g>
+  <g font-family="Segoe UI,Arial,sans-serif" fill="#f1f8ff">
+    <g transform="translate(66 61)" fill="none" stroke="#55c8ff" stroke-width="5" stroke-linecap="round">
+      <rect width="69" height="45" rx="7"/><path d="M22 57h25M35 46v10"/>
+      <path d="M12 25h12l6-12 8 21 7-14h11" stroke="#5ce1bb" stroke-width="4" stroke-linejoin="round"/>
+    </g>
+    <text x="62" y="204" font-size="73" font-weight="700" letter-spacing="-3">Remote<tspan fill="#53c6ff">Tg</tspan>Bot</text>
+    <text x="68" y="258" font-size="20" fill="#b6d8ef" letter-spacing="3">WINDOWS   /   TELEGRAM</text>
+    <g transform="translate(690 37)">
+      <rect width="358" height="266" rx="20" fill="#101d2d" stroke="#46759a" stroke-width="2"/>
+      <circle cx="30" cy="34" r="7" fill="#5ce1bb"/>
+      <text x="49" y="41" font-size="20" font-weight="600">PC online</text>
+      <text x="328" y="40" text-anchor="end" font-size="15" fill="#98b9d1">12:30</text>
+      <g font-size="17" fill="#c9def0">
+        <text x="24" y="92">CPU</text><text x="24" y="139">RAM</text><text x="24" y="186">GPU</text>
+      </g>
+      <path d="M94 86h140M94 133h140M94 180h140" stroke="#29435c" stroke-width="9" stroke-linecap="round"/>
+      <path d="M94 86h25M94 133h53M94 180h66" stroke="#53c6ff" stroke-width="9" stroke-linecap="round"/>
+      <g text-anchor="end" font-size="18">
+        <text x="330" y="92">18%</text><text x="330" y="139">6 GB</text><text x="330" y="186">47°C</text>
+      </g>
+      <rect x="16" y="211" width="326" height="40" rx="9" fill="#225f88"/>
+      <text x="179" y="237" text-anchor="middle" font-size="17" font-family="monospace">/status</text>
+    </g>
+  </g>
+</svg>
