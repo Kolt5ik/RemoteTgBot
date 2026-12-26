@@ -378,52 +378,7 @@ void setup() {
     ExitProcess(1);
 }
 
-bool shotApproved(const wstring& answer) {
-    return _wcsicmp(answer.c_str(), L"yes\r\n") == 0 ||
-           answer == L"да\r\n" || answer == L"Да\r\n" || answer == L"ДА\r\n";
-}
-
-bool askForShot() {
-    auto owner = loadOwner();
-    if (!owner) return false;
-    SetConsoleTitleW(L"RemoteTgBot — разрешение на снимок экрана");
-    auto prompt = L"RemoteTgBot: отправить один снимок основного экрана в Telegram аккаунту ID "
-        + to_wstring(owner) + L"?\r\nБудут видны открытые сообщения и документы.\r\n"
-        L"Для отправки введи ДА или YES и нажми Enter. Иначе запрос отменится через 25 секунд.\r\n> ";
-    DWORD count = 0;
-    wchar_t answer[32]{};
-    return WriteConsoleW(GetStdHandle(STD_OUTPUT_HANDLE), prompt.data(), DWORD(prompt.size()), &count, nullptr)
-        && count == prompt.size()
-        && ReadConsoleW(GetStdHandle(STD_INPUT_HANDLE), answer, 31, &count, nullptr)
-        && shotApproved(wstring(answer, count));
-}
-
-bool confirmShot() {
-    // Closing this separate console cancels only the request, not the tray process.
-    wchar_t exe[MAX_PATH], args[] = L"Monitor.exe --confirm-shot";
-    DWORD len = GetModuleFileNameW(nullptr, exe, MAX_PATH);
-    if (!len || len >= MAX_PATH) return false;
-    STARTUPINFOW info{};
-    info.cb = sizeof info;
-    PROCESS_INFORMATION child{};
-    if (!CreateProcessW(exe, args, nullptr, nullptr, FALSE, CREATE_NEW_CONSOLE,
-                        nullptr, nullptr, &info, &child)) return false;
-    CloseHandle(child.hThread);
-    DWORD result = 0;
-    bool done = WaitForSingleObject(child.hProcess, 25000) == WAIT_OBJECT_0;
-    if (!done) TerminateProcess(child.hProcess, 1);
-    bool approved = done && GetExitCodeProcess(child.hProcess, &result) && result == IDYES;
-    CloseHandle(child.hProcess);
-    return approved;
-}
-
 void requestScreenshot(Telegram& api, long long owner) {
-    if (!confirmShot()) {
-        api.call(L"sendMessage", L"{\"chat_id\":" + to_wstring(owner) +
-            LR"(,"text":"Снимок отменён: нет подтверждения на ПК."})");
-        return;
-    }
-    Sleep(300);
     Gdiplus::GdiplusStartupInput init;
     ULONG_PTR gdip;
     if (Gdiplus::GdiplusStartup(&gdip, &init, nullptr) != Gdiplus::Ok) throw std::runtime_error("GDI+");
@@ -756,7 +711,7 @@ void monitor(wstring key, long long owner) {
                     if (action == L"rolimons" && playerId()) ack.SetNamedValue(L"text",
                         JsonValue::CreateStringValue(L"Проверяю Value и RAP на Rolimon’s…"));
                     if (action == L"shot") ack.SetNamedValue(L"text",
-                        JsonValue::CreateStringValue(L"На ПК введи ДА и нажми Enter в течение 25 секунд."));
+                        JsonValue::CreateStringValue(L"Отправляю снимок экрана…"));
                     api.call(L"answerCallbackQuery", wstring(ack.Stringify()));
                     if (waiting && (action == L"login" || action == L"chatgpt")) continue;
                     payload += L",\"message_id\":" + to_wstring(id);
@@ -823,7 +778,7 @@ void monitor(wstring key, long long owner) {
                             text = L"Windows не удалось запустить выключение.";
                         }
                     } else if (action == L"help") {
-                        text = L"📸 Снимок требует подтверждения на ПК. Пока окно открыто, бот ждёт до 25 секунд.\n⏻ Выключение нужно подтвердить в чате за 30 секунд.\n🖥 Для приложений настрой Chrome Remote Desktop.";
+                        text = L"📸 Кнопка отправляет один снимок основного экрана без подтверждения на ПК.\n⏻ Выключение нужно подтвердить в чате за 30 секунд.\n🖥 Для приложений настрой Chrome Remote Desktop.";
                     } else if (action != L"status") continue;
                 } else if (nameDeadline && prefs.rolimons && !action.empty()) {
                     auto name = robloxName(wstring(action));
@@ -937,11 +892,6 @@ void test() {
     assert(parseToken(L"\x16\r\n").empty());
     assert(parseToken(L"текст сообщения").empty());
     assert(parseToken(L"").empty());
-    assert(shotApproved(L"ДА\r\n"));
-    assert(shotApproved(L"yes\r\n"));
-    assert(!shotApproved(L"\r\n"));
-    assert(!shotApproved(L"нет\r\n"));
-    assert(!shotApproved(L"yes please\r\n"));
     constexpr long long id = 7;
     auto msg = JsonObject::Parse(LR"({"from":{"id":7},"chat":{"id":7,"type":"private"}})");
     auto other = JsonObject::Parse(LR"({"from":{"id":8},"chat":{"id":8,"type":"private"}})");
@@ -1035,7 +985,6 @@ void test() {
 int wmain(int argc, wchar_t** argv) {
     winrt::init_apartment();
     wstring mode = argc == 2 ? argv[1] : L"";
-    if (mode == L"--confirm-shot") return askForShot() ? IDYES : IDNO;
     if (mode == L"--test") { test(); return 0; }
     if (mode == L"--check-rolimons") {
         try {

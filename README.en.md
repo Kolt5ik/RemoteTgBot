@@ -29,7 +29,7 @@ RemoteTgBot runs in the Windows 10/11 x64 system tray and accepts commands from 
 | Action | Result |
 | --- | --- |
 | `/status` | CPU load, used and total RAM, and temperature of the first NVIDIA GPU if NVML is available. |
-| Screenshot | Sends one image of the primary display after you type `YES` on the PC within 25 seconds. Close the prompt to cancel. |
+| Screenshot | Immediately sends one image of the primary display to the paired owner's private chat when pressed. No PC confirmation or background capture. |
 | Desktop | Opens [Chrome Remote Desktop](https://remotedesktop.google.com/access/), which requires separate setup. |
 | Settings | Show or hide optional integrations. |
 | Shutdown | Requires a second tap in Telegram within 30 seconds. Save your work first. |
@@ -55,7 +55,7 @@ Tap **ChatGPT** and request a device code. Only enter a code you requested for y
 
 The bot checks both sender ID and private chat ID. Windows Credential Manager stores the token and owner ID under `RemoteTgBot`. Preferences and the optional Roblox player ID are in `HKCU\Software\RemoteTgBot`. Revoke a compromised token through @BotFather.
 
-Telegram receives messages, device codes and approved screenshots. Close private windows before approving a screenshot. Optional features use local Codex and Claude Code sessions and public Roblox and Rolimon’s APIs.
+Telegram receives messages, device codes and screenshots. Pressing the screenshot button sends the screen without a PC prompt, including any open messages and documents. Optional features use local Codex and Claude Code sessions and public Roblox and Rolimon’s APIs.
 
 Stop the app from the tray icon. Run `Monitor.exe` to start again. To uninstall, stop the app, run `Remove.cmd`, then delete the folder. This removes the pairing, preferences and startup shortcut. Telegram history and separate service sessions remain.
 
